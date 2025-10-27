@@ -14,7 +14,7 @@ def convertir(precio_usd, moneda_destino, tasas):
     #SI la moneda destino no existe, lanza 
     if not tasa:
         raise ValueError("Moneda no soportada")
-    return precio_usd * tasa
+    return round(precio_usd * tasa, 2)
 
 def registrar_transaccion(producto, precio_convertido, moneda, ruta_log):
     """Escribe una nueva linea en el archivo de registro"""
@@ -33,6 +33,7 @@ def actualizar_tasas(ruta):
         tasas["actualizacion"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         archivo.seek(0)
         json.dump(tasas, archivo, indent=2)
+        archivo.truncate()
 
 # Ejemplo de uso
 if __name__ == "__main__":
